@@ -36,6 +36,133 @@ sap.ui.define([
       this.getView().setModel(oFilterModel, "applyFilter");
       this.oBusyDialog = new BusyDialog();
 
+      // --- Present To Bank: sticky (search-independent) cheque selection ---
+      // Selections must survive re-binding of the table, which happens on every
+      // "Go" in the filter bar. We therefore keep our own basket of selected
+      // cheques and re-apply it to the table after each rebind.
+      this._mSelectedCheques = {};
+      this.getView().setModel(new JSONModel({
+        count: 0,
+        max: this.MAX_CHEQUE_SELECTION
+      }), "chequeSelection");
+
+    },
+
+    // Maximum number of cheques that can be presented in one transaction
+    MAX_CHEQUE_SELECTION: 40,
+
+    /**
+     * Builds a stable business key for a cheque row so a selection can be
+     * recognised again after the table has been re-bound with new filters.
+     */
+    _getChequeKey: function (oData, oContext) {
+      if (!oData) {
+        return null;
+      }
+      if (oData.Companycode || oData.Chequeno) {
+        return [
+          oData.Companycode || "",
+          oData.Ifsccode || "",
+          oData.Customerno || "",
+          oData.Chequeno || ""
+        ].join("|");
+      }
+      // Fallback: OData key predicate path
+      return oContext && oContext.getPath ? oContext.getPath() : null;
+    },
+
+    _getSelectedCheques: function () {
+      var mSelected = this._mSelectedCheques || {};
+      return Object.keys(mSelected).map(function (sKey) {
+        return mSelected[sKey];
+      });
+    },
+
+    _updateChequeSelectionModel: function () {
+      var oModel = this.getView().getModel("chequeSelection");
+      if (oModel) {
+        oModel.setProperty("/count", this._getSelectedCheques().length);
+      }
+    },
+
+    /**
+     * Table selectionChange handler. Adds/removes rows from the sticky basket.
+     * Handles single row clicks as well as the "select all" checkbox.
+     */
+    onChequeSelectionChange: function (oEvent) {
+      if (this._bReapplyingSelection) {
+        return; // ignore events triggered by our own re-apply
+      }
+      var bSelected = oEvent.getParameter("selected");
+      var aItems = oEvent.getParameter("listItems");
+      if (!aItems || !aItems.length) {
+        var oItem = oEvent.getParameter("listItem");
+        aItems = oItem ? [oItem] : [];
+      }
+
+      aItems.forEach(function (oItem) {
+        var oContext = oItem.getBindingContext();
+        if (!oContext) {
+          return;
+        }
+        var oData = oContext.getObject();
+        var sKey = this._getChequeKey(oData, oContext);
+        if (!sKey) {
+          return;
+        }
+        if (bSelected) {
+          this._mSelectedCheques[sKey] = Object.assign({}, oData);
+        } else {
+          delete this._mSelectedCheques[sKey];
+        }
+      }.bind(this));
+
+      this._updateChequeSelectionModel();
+    },
+
+    /**
+     * Runs after every table update (initial load, filter change, growing).
+     * Re-ticks rows that are still part of the sticky basket.
+     */
+    onChequeTableUpdateFinished: function (oEvent) {
+      var oTable = oEvent.getSource();
+      var mSelected = this._mSelectedCheques || {};
+
+      this._bReapplyingSelection = true;
+      try {
+        oTable.getItems().forEach(function (oItem) {
+          var oContext = oItem.getBindingContext();
+          if (!oContext) {
+            return;
+          }
+          var sKey = this._getChequeKey(oContext.getObject(), oContext);
+          var bShouldBeSelected = !!(sKey && mSelected[sKey]);
+          if (oItem.getSelected() !== bShouldBeSelected) {
+            oTable.setSelectedItem(oItem, bShouldBeSelected, false);
+          }
+        }.bind(this));
+      } finally {
+        this._bReapplyingSelection = false;
+      }
+
+      this._updateChequeSelectionModel();
+    },
+
+    /**
+     * Clears the sticky basket and any ticks currently shown in the table.
+     */
+    onClearChequeSelection: function () {
+      this._mSelectedCheques = {};
+      var oTable = this.byId("chequeTable");
+      if (oTable) {
+        this._bReapplyingSelection = true;
+        try {
+          oTable.removeSelections(true);
+        } finally {
+          this._bReapplyingSelection = false;
+        }
+      }
+      this._updateChequeSelectionModel();
     },
     _onRouteMatched: function () {
       this.clearFormData();
@@ -82,6 +209,8 @@ sap.ui.define([
 
     },
     _onChequeListRouteMatched: function () {
+      // Entering the screen always starts with an empty selection
+      this.onClearChequeSelection();
       var oTable = this.byId("chequeTable");
       if (oTable) {
         var oBinding = oTable.getBinding("items");
@@ -161,27 +290,26 @@ sap.ui.define([
       debugger;
       const oModel = this.getView().getModel();
       const oTable = this.byId("chequeTable");
-      const aSelectedContexts = oTable.getSelectedContexts();
+      // Use the sticky basket, not just the rows visible after the last search
+      const aChequeData = this._getSelectedCheques();
       const sBankAccountNo = this.byId("bankAccountInput").getValue();
 
 
-      if (aSelectedContexts.length === 0 || !sBankAccountNo) {
+      if (aChequeData.length === 0 || !sBankAccountNo) {
         MessageBox.warning("Select a cheque records and  Bank Account Number.");
         return;
       }
-      if (aSelectedContexts.length > 40) {
-        MessageBox.warning("You cannot select more than 40 records");
+      if (aChequeData.length > this.MAX_CHEQUE_SELECTION) {
+        MessageBox.warning("You cannot select more than " + this.MAX_CHEQUE_SELECTION + " records");
         return;
       }
-      const aChequePayload = aSelectedContexts.map(ctx => {
-        const oData = ctx.getObject();
+      const aChequePayload = aChequeData.map(oData => {
         return {
           customerno: oData.Customerno,
           ifsccode: oData.Ifsccode,
           chequeno: oData.Chequeno
         };
       });
-      const aChequeData = aSelectedContexts.map(ctx => ctx.getObject());
       const sCompanyCode = aChequeData[0].Companycode;
       const bAllSameCompany = aChequeData.every(item => item.Companycode === sCompanyCode);
       if (!bAllSameCompany) {
@@ -189,6 +317,10 @@ sap.ui.define([
         return;
       }
       const oTableBinding = oTable.getBinding("items");
+      if (!oTableBinding) {
+        MessageBox.warning("Please search for cheques before printing.");
+        return;
+      }
       const oCollectionContext = oTableBinding.getHeaderContext();
 
       // ✅ Call the collection-bound action
@@ -216,13 +348,16 @@ sap.ui.define([
 
         // this.base64ToBinary(base64PDF);
         this.oBusyDialog.close();
-        MessageBox.success("Cheque Printed Successfully",
+        MessageBox.success("Cheque Printed Successfully. The PDF and Excel report will be downloaded.",
           {
             onClose: function () {
               this.base64ToBinary(base64PDFConverted);
+              // Excel report is built from the captured rows, so it must run
+              // before the selection basket is cleared below.
+              this.exportPresentToBankExcel(aChequeData, sBankAccountNo);
               var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
               oRouter.navTo("Routechequemodule", {}, true);
-              oTable.removeSelections(true);
+              this.onClearChequeSelection();
               this.clearFormData();
 
             }.bind(this)
@@ -252,6 +387,72 @@ sap.ui.define([
       // Create a URL for the Blob and open it in a new tab
       const blobUrl = URL.createObjectURL(blob);
       window.open(blobUrl);
+    },
+
+    /**
+     * Generates the Present-To-Bank report as an .xlsx file for the cheques
+     * that were just presented. Runs alongside the PDF so the user gets both
+     * outputs from a single Print action.
+     *
+     * @param {object[]} aChequeData  the presented cheque records
+     * @param {string} sBankAccountNo the bank format / account number used
+     * @returns {Promise} resolves once the workbook has been built
+     */
+    exportPresentToBankExcel: function (aChequeData, sBankAccountNo) {
+      if (!aChequeData || !aChequeData.length) {
+        return Promise.resolve();
+      }
+
+      // Flatten to plain rows so the workbook does not depend on the table
+      // binding, which is cleared right after a successful print.
+      const aRows = aChequeData.map(oData => {
+        return {
+          Companycode: oData.Companycode || "",
+          CustomerCode: formatter.customerCode(oData),
+          Customerno: oData.Customerno || "",
+          Ifsccode: oData.Ifsccode || "",
+          BankName: oData.BankName || "",
+          Chequeno: oData.Chequeno || "",
+          Issuedate: oData.Issuedate || null,
+          ReasonCode: oData.ReasonCode || "",
+          Amount: oData.Amount === null || oData.Amount === undefined || oData.Amount === ""
+            ? null
+            : parseFloat(oData.Amount),
+          BankAccountNo: sBankAccountNo || ""
+        };
+      });
+
+      const aCols = [
+        { label: "Company Code", property: "Companycode", type: EdmType.String },
+        { label: "Customer Code", property: "CustomerCode", type: EdmType.String },
+        { label: "Customer Number", property: "Customerno", type: EdmType.String },
+        { label: "IFSC Code", property: "Ifsccode", type: EdmType.String },
+        { label: "Bank Name", property: "BankName", type: EdmType.String },
+        { label: "Cheque No", property: "Chequeno", type: EdmType.String },
+        { label: "Cheque Received Date", property: "Issuedate", type: EdmType.Date },
+        { label: "Reason Code", property: "ReasonCode", type: EdmType.String },
+        { label: "Amount", property: "Amount", type: EdmType.Number, scale: 2 },
+        { label: "Bank Format / Account No", property: "BankAccountNo", type: EdmType.String }
+      ];
+
+      const sTimestamp = new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
+      const sFileName = "PresentToBank_" + (aRows[0].Companycode || "Report") + "_" + sTimestamp + ".xlsx";
+
+      const oSheet = new Spreadsheet({
+        workbook: { columns: aCols },
+        dataSource: aRows,
+        fileName: sFileName,
+        worker: false
+      });
+
+      return oSheet.build()
+        .catch(function (oError) {
+          console.error("Excel export failed", oError);
+          sap.m.MessageToast.show("Cheques were presented, but the Excel report could not be generated.");
+        })
+        .finally(function () {
+          oSheet.destroy();
+        });
     },
 
     onProcess: function () {
@@ -759,6 +960,73 @@ sap.ui.define([
         }.bind(this)
       });
     },
+    /**
+     * Builds the Amount filter from the Amount From / Amount To inputs.
+     *
+     * @returns {sap.ui.model.Filter|null|false} the filter, null when no amount
+     *   was entered, or false when the entered values are invalid.
+     */
+    _buildAmountFilter: function () {
+      const oFromControl = this.byId("amountFromInput");
+      const oToControl = this.byId("amountToInput");
+      if (!oFromControl || !oToControl) {
+        return null;
+      }
+
+      const sFrom = (oFromControl.getValue() || "").trim();
+      const sTo = (oToControl.getValue() || "").trim();
+
+      oFromControl.setValueState("None");
+      oToControl.setValueState("None");
+
+      if (!sFrom && !sTo) {
+        return null;
+      }
+
+      const fFrom = sFrom === "" ? null : Number(sFrom);
+      const fTo = sTo === "" ? null : Number(sTo);
+
+      if (sFrom !== "" && !isFinite(fFrom)) {
+        oFromControl.setValueState("Error");
+        oFromControl.setValueStateText("Enter a valid number");
+        MessageBox.warning("Please enter a valid numeric value for Amount From.");
+        return false;
+      }
+      if (sTo !== "" && !isFinite(fTo)) {
+        oToControl.setValueState("Error");
+        oToControl.setValueStateText("Enter a valid number");
+        MessageBox.warning("Please enter a valid numeric value for Amount To.");
+        return false;
+      }
+      if (fFrom !== null && fTo !== null && fFrom > fTo) {
+        oFromControl.setValueState("Error");
+        oToControl.setValueState("Error");
+        oToControl.setValueStateText("Amount To must be greater than or equal to Amount From");
+        MessageBox.warning("Amount To must be greater than or equal to Amount From.");
+        return false;
+      }
+
+      // Edm.Decimal is compared as a string literal in OData V4
+      if (fFrom !== null && fTo !== null) {
+        return new sap.ui.model.Filter("Amount", sap.ui.model.FilterOperator.BT, String(fFrom), String(fTo));
+      }
+      if (fFrom !== null) {
+        return new sap.ui.model.Filter("Amount", sap.ui.model.FilterOperator.GE, String(fFrom));
+      }
+      return new sap.ui.model.Filter("Amount", sap.ui.model.FilterOperator.LE, String(fTo));
+    },
+
+    /**
+     * Clears the error state while the user is correcting an amount value.
+     */
+    onAmountFilterChange: function (oEvent) {
+      const oControl = oEvent.getSource();
+      if (oControl.getValueState() !== "None") {
+        oControl.setValueState("None");
+        oControl.setValueStateText("");
+      }
+    },
+
     onFilterPress: function (oEvent) {
       debugger;
       const oFilterBar = this.byId("filterbar");
@@ -807,6 +1075,15 @@ sap.ui.define([
         aFilters.push(new sap.ui.model.Filter("Issuedate", sap.ui.model.FilterOperator.BT, sFromDate, sToDate));
       }
 
+      // Amount range: both -> BT, only From -> GE, only To -> LE
+      const oAmountFilter = this._buildAmountFilter();
+      if (oAmountFilter === false) {
+        return ''; // invalid input, message already shown
+      }
+      if (oAmountFilter) {
+        aFilters.push(oAmountFilter);
+      }
+
       if (aFilters.length === 0) {
         MessageBox.warning("Please Select Company Code.")
         return '';
@@ -842,6 +1119,20 @@ sap.ui.define([
       this.byId("companyCodeInput")?.setSelectedKey("");
       this.byId("customerNoInput")?.setValue("");
       this.byId("ifscCodeInputId")?.setValue("");
+      this.byId("chequeNumberInput")?.setValue("");
+      this.byId("IdIssueDateBack")?.setValue("");
+
+      ["amountFromInput", "amountToInput"].forEach(function (sId) {
+        var oInput = this.byId(sId);
+        if (oInput) {
+          oInput.setValue("");
+          oInput.setValueState("None");
+          oInput.setValueStateText("");
+        }
+      }.bind(this));
+
+      // Resetting the filters also discards the retained cheque selection
+      this.onClearChequeSelection();
 
       // Clear filters on the table
       const oTable = this.byId("chequeTable");

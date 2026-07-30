@@ -51,6 +51,23 @@
                 </fb:control>
               </fb:FilterGroupItem>
 
+                <!-- Amount range -->
+                <fb:FilterGroupItem name="AmountFrom" label="Amount From" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <Input id="amountFromInput" width="100%" type="Number"
+                           placeholder="Min amount"
+                           liveChange=".onAmountFilterChange"/>
+                  </fb:control>
+                </fb:FilterGroupItem>
+
+                <fb:FilterGroupItem name="AmountTo" label="Amount To" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <Input id="amountToInput" width="100%" type="Number"
+                           placeholder="Max amount"
+                           liveChange=".onAmountFilterChange"/>
+                  </fb:control>
+                </fb:FilterGroupItem>
+
               </fb:filterGroupItems>
             </fb:FilterBar>
                
@@ -65,12 +82,23 @@
       </f:DynamicPageHeader>
     </f:header>
     <f:content>
-      <Table id="chequeTable" inset="false"  mode="MultiSelect">
+      <Table id="chequeTable" inset="false"  mode="MultiSelect"
+             selectionChange=".onChequeSelectionChange"
+             updateFinished=".onChequeTableUpdateFinished">
 
       <headerToolbar>
         <OverflowToolbar>
           <Title text="Bank To Present" level="H2"/>
           <ToolbarSpacer/>
+          <ObjectStatus
+            text="Selected: {chequeSelection>/count} of {chequeSelection>/max}"
+            state="{= ${chequeSelection>/count} &gt; ${chequeSelection>/max} ? 'Error' : (${chequeSelection>/count} &gt; 0 ? 'Success' : 'None') }"
+            class="sapUiTinyMarginEnd"/>
+          <Button text="Clear Selection"
+                  type="Transparent"
+                  tooltip="Remove all retained cheque selections"
+                  enabled="{= ${chequeSelection>/count} &gt; 0 }"
+                  press=".onClearChequeSelection"/>
           <Button tooltip="Sort" icon="sap-icon://sort" press="handleSortButtonPressed"/>
 
           <!-- <ToggleButton icon="sap-icon://menu" tooltip="Enable Custom Context Menu" press="onToggleContextMenu" /> -->
