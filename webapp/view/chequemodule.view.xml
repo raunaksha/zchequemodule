@@ -1,0 +1,52 @@
+<mvc:View controllerName="zchequemodule.controller.chequemodule" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox class="sapUiMediumMarginTop">
+                <VBox id="mainContent" class="mainContainer">
+                    <HBox class="sapUiMediumMargin horizontalLineBottom">
+                        <Label id="lblChequeManagement" text="Cheque Management:" design="Bold"/>
+                    </HBox>
+
+                    <RadioButtonGroup id="rbgChequeOptions" columns="1" select="onSelectionChange" class="sapUiSmallMargin">
+                        <buttons>
+                            <RadioButton id="rbNewCheque" text="New Cheque" selected="true">
+                                <customData>
+                                    <core:CustomData key="key" value="NewCheque" />
+                                </customData>
+                            </RadioButton>
+                            <RadioButton id="rbPresentToBank" text="Present to Bank">
+                                <customData>
+                                    <core:CustomData key="key" value="PresentToBank"/>
+                                </customData>
+                            </RadioButton>
+                            
+                            <RadioButton id="rbBounceCheque" text="Bounce Cheque">
+                                <customData>
+                                    <core:CustomData key="key" value="BounceCheque"/>
+                                </customData>
+                            </RadioButton>
+                            <RadioButton id="rbChequeDataChange" text="Cheque Date Change">
+                                <customData>
+                                    <core:CustomData key="key" value="ChequeDataChange"/>
+                                </customData>
+                            </RadioButton>
+                            <RadioButton id="rbChequeReport" text="Cheque Report">
+                                <customData>
+                                    <core:CustomData key="key" value="ChequeReport"/>
+                                </customData>
+                            </RadioButton>
+                        </buttons>
+                    </RadioButtonGroup>
+
+                    <HBox justifyContent="Center" alignItems="Stretch" class="horizontalLineTop sapUiMediumMargin">
+                        <Button id="btnProcess" text="Process" press="onProcess" class="sapUiSmallMarginTop customButton" />
+                    </HBox>
+                    <!-- <VBox id="contentContainer" class="sapUiSmallMarginTop" /> -->
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View> 
+
+
+

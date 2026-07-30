@@ -1,0 +1,83 @@
+[
+  {
+    "Code": "001",
+    "IFSC": "HDFC0001234",
+    "BankName": "HDFC Bank",
+    "ChequeNum": "CHQ123456",
+    "Date": "2025-04-10",
+    "Status": "Pending",
+    "Amount": "₹5,000"
+  },
+  {
+    "Code": "002",
+    "IFSC": "ICIC0005678",
+    "BankName": "ICICI Bank",
+    "ChequeNum": "CHQ654321",
+    "Date": "2025-04-12",
+    "Status": "Cleared",
+    "Amount": "₹10,000"
+  },
+  {
+    "Code": "003",
+    "IFSC": "SBI0007890",
+    "BankName": "State Bank of India",
+    "ChequeNum": "CHQ111222",
+    "Date": "2025-04-14",
+    "Status": "Pending",
+    "Amount": "₹7,800"
+  },
+  {
+    "Code": "004",
+    "IFSC": "AXIS0004567",
+    "BankName": "Axis Bank",
+    "ChequeNum": "CHQ333444",
+    "Date": "2025-04-15",
+    "Status": "Rejected",
+    "Amount": "₹4,200"
+  },
+  {
+    "Code": "005",
+    "IFSC": "BOI0009999",
+    "BankName": "Bank of India",
+    "ChequeNum": "CHQ555666",
+    "Date": "2025-04-16",
+    "Status": "Cleared",
+    "Amount": "₹11,000"
+  },
+  {
+    "Code": "006",
+    "IFSC": "PNB0001212",
+    "BankName": "Punjab National Bank",
+    "ChequeNum": "CHQ777888",
+    "Date": "2025-04-17",
+    "Status": "Pending",
+    "Amount": "₹9,500"
+  },
+  {
+    "Code": "007",
+    "IFSC": "KKBK0003344",
+    "BankName": "Kotak Mahindra Bank",
+    "ChequeNum": "CHQ999000",
+    "Date": "2025-04-18",
+    "Status": "Cleared",
+    "Amount": "₹13,750"
+  },
+  {
+    "Code": "008",
+    "IFSC": "YESB0009988",
+    "BankName": "Yes Bank",
+    "ChequeNum": "CHQ121314",
+    "Date": "2025-04-19",
+    "Status": "Pending",
+    "Amount": "₹6,600"
+  },
+  {
+    "Code": "009",
+    "IFSC": "UBIN0002323",
+    "BankName": "Union Bank",
+    "ChequeNum": "CHQ141516",
+    "Date": "2025-04-20",
+    "Status": "Cleared",
+    "Amount": "₹15,000"
+  }
+]

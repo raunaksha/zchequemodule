@@ -1,0 +1,137 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout.form" controllerName="zchequemodule.controller.chequemodule">
+    <Page title="Cheque Data Change">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <VBox class="mainContainer">
+                    <VBox class="sapUiSmallMargin horizontalLineBottom">
+                        <Label text="Cheque Data Change:" design="Bold"/>
+                    </VBox>
+                    <layout:Form editable="true" class="sapUiSmallMarginBottom">
+
+                        <layout:layout>
+                            <layout:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="3" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" columnsXL="2" columnsL="2" columnsM="1" adjustLabelSpan="false" singleContainerFullSize="false" />
+                        </layout:layout>
+
+                        <layout:formContainers>
+                            <layout:FormContainer>
+
+                                <layout:formElements>
+                                    <layout:FormElement>
+                                        <layout:label>
+                                            <Label text="Company Code" required="true" />
+                                        </layout:label>
+
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+                                                <ComboBox id="IDDcompanyCode" placeholder="Select Company Code" width="100%" items="{/I_CompanyCodeStdVH}">
+                                                    <core:Item key="{CompanyCode}" text="{CompanyCode}-{CompanyCodeName}" />
+                                                </ComboBox>
+
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+
+
+
+                                    <layout:FormElement >
+                                        <layout:label>
+                                            <Label text="Customer ID" required="true" />
+                                        </layout:label>
+
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+
+
+                                                <Input width="100%" id="IDDcustomer" showValueHelp="true" valueHelpRequest=".onCustomerNoValueHelp" value="" liveChange=".onOpenValueHelpCustomerTyping"/>
+
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                    <layout:FormElement >
+                                        <layout:label>
+                                            <Label text="Select IFSC Code" required="true" />
+                                        </layout:label>
+
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+
+                                                <Input width="100%" id="IDDifscCode" showValueHelp="true" valueHelpRequest=".onIFSCCodeValueHelp" value="" liveChange=".onOpenValueHelpIFSCTyping"/>
+
+
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                    <layout:FormElement >
+                                        <layout:label>
+                                            <Label text="Cheque No" required="true" />
+                                        </layout:label>
+
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+                                                <!-- <Input id="IDDchequeNo" placeholder="Enter cheque number"></Input> -->
+                                                <Input required="true" width="100%" id="IDDchequeNo" showValueHelp="true" valueHelpRequest=".onOpenChequeNoDialog" value="" liveChange=".onOpenValueHelpChequeTyping" />
+
+
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                    <layout:FormElement label="Cheque Received Date">
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+                                                <DatePicker id="IDDvalueDate"/>
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                    <layout:FormElement >
+
+                                        <layout:label>
+                                            <Label text="Reason Code" required="true" />
+                                        </layout:label>
+
+
+                                        <layout:fields>
+                                            <VBox class="sapUiSmallMarginBottom">
+
+                                                <ComboBox id="IDDreasonCode" placeholder="Select Reason Code" width="100%" items="{/ZI_REASON_CODE_VALUEHELP}" selectedKey="{Value}">
+
+                                                    <core:Item text="{Description}" key="{Value}"/>
+
+                                                </ComboBox>
+                                            </VBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                    <!-- Create Button -->
+                                    <layout:FormElement>
+                                        <layout:fields>
+                                            <HBox justifyContent="Center">
+                                                <Button text="Back" class="sapUiSmallMarginTop customButton" press="onNavBack" />
+
+                                                <Button text="Update" press="onPressChequeDataChange" class="sapUiSmallMarginTop customButton" />
+                                                <Button text="Delete" press="onPressChequeDataDelete" class="sapUiSmallMarginTop customButton" />
+                                            </HBox>
+                                        </layout:fields>
+                                    </layout:FormElement>
+
+                                </layout:formElements>
+                            </layout:FormContainer>
+                        </layout:formContainers>
+                    </layout:Form>
+
+
+
+
+
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

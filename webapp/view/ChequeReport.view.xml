@@ -1,0 +1,161 @@
+<mvc:View controllerName="zchequemodule.controller.chequemodule" height="100%"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:svm="sap.ui.comp.smartvariants">
+  <f:DynamicPage headerExpanded="{/headerExpanded}" showFooter="true">
+
+    <f:header>
+      <f:DynamicPageHeader>
+        <f:content>
+
+
+          <fb:FilterBar id="filterbar2" persistencyKey="myPersKey" useToolbar="false" search=".onFilterPressReport" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+
+            <fb:filterGroupItems>
+
+              <!-- Company Code -->
+              <fb:FilterGroupItem name="Companycode" label="Company Code" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                  <ComboBox id="companyCodeInput2" name="Companycode" items="{path: '/I_CompanyCodeStdVH',templateShareable: true}" value="{filters>/companyCode}" width="100%">
+                    <core:Item key="{CompanyCode}" text="{CompanyCode}-{CompanyCodeName}" />
+                  </ComboBox>
+                </fb:control>
+              </fb:FilterGroupItem>
+
+              <!-- Customer No -->
+              <fb:FilterGroupItem name="Customerno" label="Customer No" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                  <Input width="100%" id="customerNoInput2" showValueHelp="true" valueHelpRequest=".onCustomerNoValueHelp" value="{filters>/customerNo}" liveChange=".onOpenValueHelpCustomerTyping" />
+                </fb:control>
+              </fb:FilterGroupItem>
+
+              <!-- IFSC Code -->
+              <!-- <fb:FilterGroupItem name="Ifsccode" label="IFSC Code" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                  <Input width="100%" id="ifscCodeInputId2" showValueHelp="true" valueHelpRequest=".onIFSCCodeValueHelp" value="{filters>/ifscCode}"  liveChange=".onOpenValueHelpIFSCTyping"/>
+                </fb:control>
+              </fb:FilterGroupItem> -->
+
+              <fb:FilterGroupItem name="chequeNumber" label="Cheque Number" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                  <Input width="100%" id="chequeNumberInput2" showValueHelp="true" valueHelpRequest=".onOpenChequeNoDialog" value="{filters>/chequeNumber}"  />
+                </fb:control>
+              </fb:FilterGroupItem>
+
+              <fb:FilterGroupItem name="IssueDate" label="Cheque Received Date" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                <DateRangeSelection id="IdIssueDate" change=".issueDateChange"/>
+                </fb:control>
+              </fb:FilterGroupItem>
+
+            </fb:filterGroupItems>
+          </fb:FilterBar>
+
+          <HBox justifyContent="End">
+            <Button text="Reset Filters" press=".onClearFiltersReport" type="Transparent" />
+
+          </HBox>
+
+
+          <!-- Clear Button -->
+        </f:content>
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <VBox width="100%">
+        <!-- <Table id="chequeReportTable" items="{ path: 'ChequeReportData>/value' }" growing="true" growingScrollToLoad="true" width="100%"> -->
+        <Table id="chequeReportTable" items="{ path: '/ZMM_CHEQUE_MODULE_REPORT' }" growing="true" growingScrollToLoad="true" width="100%">
+          <headerToolbar>
+            <OverflowToolbar>
+              <Title text="Bank To Present" level="H2"/>
+              <ToolbarSpacer/>
+              <Button tooltip="Export to Excel" icon="sap-icon://excel-attachment" press="onExportToExcel"/>
+              <Button tooltip="Sort" icon="sap-icon://sort" press="handleSortButtonPressedReport"/>
+
+            </OverflowToolbar>
+          </headerToolbar>
+
+          <columns>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Company Code"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Company Name"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Customer No"/>
+            </Column>
+
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Customer Name"/>
+            </Column>
+            <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="IFSC Code"/>
+            </Column> -->
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Cheque No"/>
+            </Column>
+
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Salesman ID"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Salesman Name"/>
+            </Column>
+
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Cheque Received Date"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Cheque Date"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Amount"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Reason Code"/>
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="Remark"/>
+            </Column>
+          </columns>
+
+          <items>
+            <ColumnListItem vAlign="Middle">
+              <cells>
+                <!-- <ObjectIdentifier title="{Name}" text="{ProductId}" /> -->
+                <Text text="{Companycode}"/>
+                <Text text="{companyname}"/>
+                <Text text="{customerno}"/>
+                <Text text="{Customername}"/>
+                <!-- <Text text="{ifsccode}"/> -->
+                <Text text="{chequeno}"/>
+                <Text text="{salesmanid}"/>
+                <Text text="{salemanname}"/>
+
+                <Text text="{IssueDate}"/>
+                <Text text="{valuedate}"/>
+                <Text text="{amount}" />
+                <Text text="{reasoncode}"/>
+                <Text text="{remark}"/>
+
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+
+
+    </f:content>
+<f:footer>
+				<OverflowToolbar>
+					<ToolbarSpacer/>
+					<Button text="Back" press="onNavBack" />
+				</OverflowToolbar>
+			</f:footer>
+
+  </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,1170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SUPPORT',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Support.v1" Alias="SAP__support"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="I_CompanyCodeStdVHType">
+                <Key>
+                    <PropertyRef Name="CompanyCode"/>
+                </Key>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="CompanyCodeName" Type="Edm.String" Nullable="false" MaxLength="25"/>
+            </EntityType>
+            <EntityType Name="ZMM_BUSINESS_PARTNER_HELPType">
+                <Key>
+                    <PropertyRef Name="CompanyCode"/>
+                    <PropertyRef Name="BusinessPartner"/>
+                </Key>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="BusinessPartner" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="BusinessPartnerFullname" Type="Edm.String" Nullable="false" MaxLength="220"/>
+            </EntityType>
+            <EntityType Name="ZMM_BANK_FORMAT_VALUE_HELPType">
+                <Key>
+                    <PropertyRef Name="CompanyCode"/>
+                    <PropertyRef Name="HouseBank"/>
+                    <PropertyRef Name="BankAccount"/>
+                </Key>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="HouseBank" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="BankAccount" Type="Edm.String" Nullable="false" MaxLength="18"/>
+            </EntityType>
+            <EntityType Name="ZI_REASON_CODE_VALUEHELPType">
+                <Key>
+                    <PropertyRef Name="domain_name"/>
+                    <PropertyRef Name="value_position"/>
+                    <PropertyRef Name="language"/>
+                </Key>
+                <Property Name="domain_name" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="value_position" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="language" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="60"/>
+            </EntityType>
+            <EntityType Name="ZMM_CHEQUE_MODULE_REPORTType">
+                <Key>
+                    <PropertyRef Name="Companycode"/>
+                    <PropertyRef Name="customerno"/>
+                    <PropertyRef Name="ifsccode"/>
+                    <PropertyRef Name="chequeno"/>
+                </Key>
+                <Property Name="Companycode" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="salesmanid" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="IssueDate" Type="Edm.Date"/>
+                <Property Name="valuedate" Type="Edm.Date"/>
+                <Property Name="amount" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2"/>
+                <Property Name="reasoncode" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="remark" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="companyname" Type="Edm.String" Nullable="false" MaxLength="100"/>
+                <Property Name="Customername" Type="Edm.String" Nullable="false" MaxLength="200"/>
+                <Property Name="salemanname" Type="Edm.String" Nullable="false" MaxLength="200"/>
+            </EntityType>
+            <EntityType Name="ZC_CHEQUE_DETAILS_SFAType">
+                <Key>
+                    <PropertyRef Name="Companycode"/>
+                    <PropertyRef Name="Customerno"/>
+                    <PropertyRef Name="Ifsccode"/>
+                    <PropertyRef Name="Chequeno"/>
+                </Key>
+                <Property Name="Companycode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="Chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="Salesmanid" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Issuedate" Type="Edm.Date"/>
+                <Property Name="Valuedate" Type="Edm.Date"/>
+                <Property Name="Amount" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2"/>
+                <Property Name="Remark" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="ReasonCode" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="CodeDesc" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="BankName" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="PenaltyAmount" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2"/>
+                <Property Name="BounceIndicator" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="BounceDate" Type="Edm.Date"/>
+                <Property Name="HouseBank" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.EntityControl"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.SAP__Message)" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="ZMM_IFSC_CODE_VALUE_HELPType">
+                <Key>
+                    <PropertyRef Name="BankInternalID"/>
+                </Key>
+                <Property Name="BankInternalID" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="BankName" Type="Edm.String" Nullable="false" MaxLength="60"/>
+            </EntityType>
+            <EntityType Name="ZMM_CHEQUE_VALUE_HELPType">
+                <Key>
+                    <PropertyRef Name="companycode"/>
+                    <PropertyRef Name="customerno"/>
+                    <PropertyRef Name="ifsccode"/>
+                    <PropertyRef Name="chequeno"/>
+                </Key>
+                <Property Name="companycode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="ZMM_SALESMAN_VALUE_HELPType">
+                <Key>
+                    <PropertyRef Name="Supplier"/>
+                </Key>
+                <Property Name="Supplier" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SupplierFullName" Type="Edm.String" Nullable="false" MaxLength="81"/>
+            </EntityType>
+            <ComplexType Name="ZA_RESULT">
+                <Property Name="attachment" Type="Edm.Binary" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false" MaxLength="250"/>
+                <Property Name="message_type" Type="Edm.String" Nullable="false" MaxLength="2"/>
+            </ComplexType>
+            <ComplexType Name="ZA_CHEQUE_TABLE">
+                <Property Name="customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="amount" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="2"/>
+            </ComplexType>
+            <ComplexType Name="ZBOUNCE_RESULT">
+                <Property Name="message" Type="Edm.String" Nullable="false" MaxLength="250"/>
+                <Property Name="message_type" Type="Edm.String" Nullable="false" MaxLength="2"/>
+            </ComplexType>
+            <ComplexType Name="EntityControl">
+                <Property Name="Deletable" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="Updatable" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false"/>
+                <Property Name="target" Type="Edm.String"/>
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="longtextUrl" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="savechq" IsBound="true">
+                <Parameter Name="_it" Type="Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType)" Nullable="false"/>
+                <Parameter Name="companycode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Parameter Name="customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Parameter Name="ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Parameter Name="chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Parameter Name="bouncedate" Type="Edm.Date" Nullable="true"/>
+                <Parameter Name="reasoncode" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Parameter Name="penaltyamt" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2"/>
+                <Parameter Name="bounce_ind" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Parameter Name="house_bank" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Parameter Name="reason" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <ReturnType Type="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZBOUNCE_RESULT" Nullable="false"/>
+            </Action>
+            <Action Name="post" IsBound="true">
+                <Parameter Name="_it" Type="Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType)" Nullable="false"/>
+                <Parameter Name="companycode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Parameter Name="customerno" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Parameter Name="ifsccode" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Parameter Name="chequeno" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Parameter Name="bouncedate" Type="Edm.Date" Nullable="true"/>
+                <Parameter Name="reasoncode" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Parameter Name="penaltyamt" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2"/>
+                <Parameter Name="bounce_ind" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Parameter Name="house_bank" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Parameter Name="reason" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <ReturnType Type="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZBOUNCE_RESULT" Nullable="false"/>
+            </Action>
+            <Action Name="print" IsBound="true">
+                <Parameter Name="_it" Type="Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType)" Nullable="false"/>
+                <Parameter Name="companycode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Parameter Name="Accountno" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Parameter Name="_cheque" Type="Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZA_CHEQUE_TABLE)" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZA_RESULT" Nullable="false"/>
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="I_CompanyCodeStdVH" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.I_CompanyCodeStdVHType"/>
+                <EntitySet Name="ZC_CHEQUE_DETAILS_SFA" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType"/>
+                <EntitySet Name="ZI_REASON_CODE_VALUEHELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZI_REASON_CODE_VALUEHELPType"/>
+                <EntitySet Name="ZMM_BANK_FORMAT_VALUE_HELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_BANK_FORMAT_VALUE_HELPType"/>
+                <EntitySet Name="ZMM_BUSINESS_PARTNER_HELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_BUSINESS_PARTNER_HELPType"/>
+                <EntitySet Name="ZMM_CHEQUE_MODULE_REPORT" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_CHEQUE_MODULE_REPORTType"/>
+                <EntitySet Name="ZMM_CHEQUE_VALUE_HELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_CHEQUE_VALUE_HELPType"/>
+                <EntitySet Name="ZMM_IFSC_CODE_VALUE_HELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_IFSC_CODE_VALUE_HELPType"/>
+                <EntitySet Name="ZMM_SALESMAN_VALUE_HELP" EntityType="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZMM_SALESMAN_VALUE_HELPType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ZA_CHEQUE_TABLE/customerno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZA_CHEQUE_TABLE/chequeno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_CompanyCodeStdVHType/CompanyCode">
+                <Annotation Term="SAP__common.Text" Path="CompanyCodeName"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_CompanyCodeStdVHType">
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/I_CompanyCodeStdVH">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BUSINESS_PARTNER_HELPType/CompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BUSINESS_PARTNER_HELPType/BusinessPartner">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BUSINESS_PARTNER_HELPType/BusinessPartnerFullname">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer Name"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Full Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BUSINESS_PARTNER_HELPType">
+                <Annotation Term="SAP__common.Label" String="Business Partner Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_BUSINESS_PARTNER_HELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BANK_FORMAT_VALUE_HELPType/CompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FCLM_BAM_BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BANK_FORMAT_VALUE_HELPType/HouseBank">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="House Bank"/>
+                <Annotation Term="SAP__common.Heading" String="House Bk"/>
+                <Annotation Term="SAP__common.QuickInfo" String="House Bank ID"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FCLM_BAM_ACLINK_HBKID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BANK_FORMAT_VALUE_HELPType/BankAccount">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Bank Account"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bank Account Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BANKN"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_BANK_FORMAT_VALUE_HELPType">
+                <Annotation Term="SAP__common.Label" String="Bank Format Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_BANK_FORMAT_VALUE_HELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZI_REASON_CODE_VALUEHELPType/value_position">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZI_REASON_CODE_VALUEHELPType/Value">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lower Value"/>
+                <Annotation Term="SAP__common.Heading" String="Fixed"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Values for Domains: Single Value/Lower Limit"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DOMVALUE_L"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZI_REASON_CODE_VALUEHELPType">
+                <Annotation Term="SAP__common.Label" String="Reason Code Value Help View"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZI_REASON_CODE_VALUEHELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType/customerno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType/ifsccode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="IFSC Code"/>
+                <Annotation Term="SAP__common.QuickInfo" String="IFSC Code for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType/chequeno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType/salesmanid">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Salesman ID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Sales Man ID for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType/reasoncode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reason Code"/>
+                <Annotation Term="SAP__common.Heading" String="Reason Code for Cheque"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reason Code for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_MODULE_REPORTType">
+                <Annotation Term="SAP__common.Label" String="Cheque Module Report"/>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="Cheque Module Report"/>
+                        <PropertyValue Property="TypeNamePlural" String="Cheque Module Report"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Label" String="Cheque Module Report"/>
+                                <PropertyValue Property="Value" Path="Companycode"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <PropertyValue Property="Value" Path="Companycode"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="CompanyCode Name"/>
+                            <PropertyValue Property="Value" Path="companyname"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer NO"/>
+                            <PropertyValue Property="Value" Path="customerno"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer Name"/>
+                            <PropertyValue Property="Value" Path="Customername"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="IFSC Code"/>
+                            <PropertyValue Property="Value" Path="ifsccode"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Cheque No"/>
+                            <PropertyValue Property="Value" Path="chequeno"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Salesman ID"/>
+                            <PropertyValue Property="Value" Path="salesmanid"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="SalesMan Name"/>
+                            <PropertyValue Property="Value" Path="salemanname"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Issue Date"/>
+                            <PropertyValue Property="Value" Path="IssueDate"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Value Date"/>
+                            <PropertyValue Property="Value" Path="valuedate"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Amount"/>
+                            <PropertyValue Property="Value" Path="amount"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Reason Code"/>
+                            <PropertyValue Property="Value" Path="reasoncode"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Remark"/>
+                            <PropertyValue Property="Value" Path="remark"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>Companycode</PropertyPath>
+                        <PropertyPath>ifsccode</PropertyPath>
+                        <PropertyPath>customerno</PropertyPath>
+                        <PropertyPath>IssueDate</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_CHEQUE_MODULE_REPORT">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Companycode">
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_companycodestdvh/0001;ps='srvd-zsd_cheque_details_sfa-0001';va='com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.et-zc_cheque_details_sfa.companycode'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Company Code"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Customerno">
+                <Annotation Term="SAP__common.Label" String="Customer Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zmm_business_partner_help/0001;ps='srvd-zsd_cheque_details_sfa-0001';va='com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.et-zc_cheque_details_sfa.customerno'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Ifsccode">
+                <Annotation Term="SAP__common.Label" String="IFSC Code"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zmm_ifsc_code_value_help/0001;ps='srvd-zsd_cheque_details_sfa-0001';va='com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.et-zc_cheque_details_sfa.ifsccode'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Chequeno">
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Salesmanid">
+                <Annotation Term="SAP__common.Label" String="Salesman ID"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zmm_business_partner_help/0001;ps='srvd-zsd_cheque_details_sfa-0001';va='com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.et-zc_cheque_details_sfa.salesmanid'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Issuedate">
+                <Annotation Term="SAP__common.Label" String="Issue Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Valuedate">
+                <Annotation Term="SAP__common.Label" String="Value Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Amount">
+                <Annotation Term="SAP__common.Label" String="Amount"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/Remark">
+                <Annotation Term="SAP__common.Label" String="Remark"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/ReasonCode">
+                <Annotation Term="SAP__common.Label" String="Reason Code"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zi_reason_code_valuehelp/0001;ps='srvd-zsd_cheque_details_sfa-0001';va='com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.et-zc_cheque_details_sfa.reasoncode'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Reason Code for Cheque"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reason Code for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/CodeDesc">
+                <Annotation Term="SAP__common.Label" String="Reason Code Desc."/>
+                <Annotation Term="SAP__common.Heading" String="Short Description"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Short Text for Fixed Values"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VAL_TEXT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/BankName">
+                <Annotation Term="SAP__common.Label" String="Bank Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/PenaltyAmount">
+                <Annotation Term="SAP__common.Label" String="Penalty Amount"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/BounceIndicator">
+                <Annotation Term="SAP__common.Label" String="Indicator"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/BounceDate">
+                <Annotation Term="SAP__common.Label" String="Bounce Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/HouseBank">
+                <Annotation Term="SAP__common.Label" String="House Bank"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType/__EntityControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.savechq(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/companycode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.savechq(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/customerno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.savechq(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/chequeno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.savechq(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/reasoncode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reason Code"/>
+                <Annotation Term="SAP__common.Heading" String="Reason Code for Cheque"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reason Code for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.post(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/companycode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.post(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/customerno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.post(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/chequeno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.post(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/reasoncode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Reason Code"/>
+                <Annotation Term="SAP__common.Heading" String="Reason Code for Cheque"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Reason Code for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.print(Collection(SAP__self.ZC_CHEQUE_DETAILS_SFAType))/companycode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZC_CHEQUE_DETAILS_SFAType">
+                <Annotation Term="SAP__common.Label" String="Consumption View for Cheque Details"/>
+                <Annotation Term="SAP__UI.Facets">
+                    <Collection>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="Label" String="Cheque Detail"/>
+                            <PropertyValue Property="ID" String="Cheque"/>
+                            <PropertyValue Property="Target" AnnotationPath="@SAP__UI.Identification"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="Cheque Detail"/>
+                        <PropertyValue Property="TypeNamePlural" String="Cheques Detail"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Label" String="Cheque Detail"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.Identification">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <PropertyValue Property="Value" Path="Companycode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Salesman ID"/>
+                            <PropertyValue Property="Value" Path="Salesmanid"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer Number"/>
+                            <PropertyValue Property="Value" Path="Customerno"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="IFSC Code"/>
+                            <PropertyValue Property="Value" Path="Ifsccode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Cheque No."/>
+                            <PropertyValue Property="Value" Path="Chequeno"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Issue Date"/>
+                            <PropertyValue Property="Value" Path="Issuedate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Value Date"/>
+                            <PropertyValue Property="Value" Path="Valuedate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Amount"/>
+                            <PropertyValue Property="Value" Path="Amount"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Remark"/>
+                            <PropertyValue Property="Value" Path="Remark"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Reason Code"/>
+                            <PropertyValue Property="Value" Path="ReasonCode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Code Description"/>
+                            <PropertyValue Property="Value" Path="CodeDesc"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bank Name"/>
+                            <PropertyValue Property="Value" Path="BankName"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Penalty Amount"/>
+                            <PropertyValue Property="Value" Path="PenaltyAmount"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Indicator"/>
+                            <PropertyValue Property="Value" Path="BounceIndicator"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Indicator"/>
+                            <PropertyValue Property="Value" Path="BounceDate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="House Bank"/>
+                            <PropertyValue Property="Value" Path="HouseBank"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <PropertyValue Property="Value" Path="Companycode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Salesman ID"/>
+                            <PropertyValue Property="Value" Path="Salesmanid"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer Number"/>
+                            <PropertyValue Property="Value" Path="Customerno"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="IFSC Code"/>
+                            <PropertyValue Property="Value" Path="Ifsccode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Cheque No."/>
+                            <PropertyValue Property="Value" Path="Chequeno"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Issue Date"/>
+                            <PropertyValue Property="Value" Path="Issuedate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Value Date"/>
+                            <PropertyValue Property="Value" Path="Valuedate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Amount"/>
+                            <PropertyValue Property="Value" Path="Amount"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Remark"/>
+                            <PropertyValue Property="Value" Path="Remark"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Reason Code"/>
+                            <PropertyValue Property="Value" Path="ReasonCode"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Code Description"/>
+                            <PropertyValue Property="Value" Path="CodeDesc"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bank Name"/>
+                            <PropertyValue Property="Value" Path="BankName"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Penalty Amount"/>
+                            <PropertyValue Property="Value" Path="PenaltyAmount"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Indicator"/>
+                            <PropertyValue Property="Value" Path="BounceIndicator"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bounce Date"/>
+                            <PropertyValue Property="Value" Path="BounceDate"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="House Bank"/>
+                            <PropertyValue Property="Value" Path="HouseBank"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Print"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.print(Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType))"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Post"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.post(Collection(com.sap.gateway.srvd.zsd_cheque_details_sfa.v0001.ZC_CHEQUE_DETAILS_SFAType))"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>Companycode</PropertyPath>
+                        <PropertyPath>Salesmanid</PropertyPath>
+                        <PropertyPath>Customerno</PropertyPath>
+                        <PropertyPath>Issuedate</PropertyPath>
+                        <PropertyPath>Ifsccode</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZC_CHEQUE_DETAILS_SFA">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="RequiredProperties">
+                            <Collection>
+                                <PropertyPath>Companycode</PropertyPath>
+                                <PropertyPath>Customerno</PropertyPath>
+                                <PropertyPath>Ifsccode</PropertyPath>
+                                <PropertyPath>Chequeno</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_IFSC_CODE_VALUE_HELPType/BankInternalID">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Bank Key"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bank Keys"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BANKK"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_IFSC_CODE_VALUE_HELPType">
+                <Annotation Term="SAP__common.Label" String="IFSC Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_IFSC_CODE_VALUE_HELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_VALUE_HELPType/companycode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Company Code"/>
+                <Annotation Term="SAP__common.Heading" String="CoCd"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_VALUE_HELPType/customerno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_VALUE_HELPType/chequeno">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Cheque Number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Cheque Number for Cheque Details"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_CHEQUE_VALUE_HELPType">
+                <Annotation Term="SAP__common.Label" String="Cheque Number Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_CHEQUE_VALUE_HELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_SALESMAN_VALUE_HELPType/Supplier">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Business Partner"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Business Partner Number"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_PARTNER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_SALESMAN_VALUE_HELPType">
+                <Annotation Term="SAP__common.Label" String="Salesman Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZMM_SALESMAN_VALUE_HELP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__support.TechnicalInfoLinks">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="FunctionImport" String="GetTechnicalInfoLinks"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_CompanyCodeStdVHType/CompanyCodeName">
+                <Annotation Term="SAP__common.Label" String="Company Name"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Company Code or Company"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZI_REASON_CODE_VALUEHELPType/language">
+                <Annotation Term="SAP__common.Label" String="Lang."/>
+                <Annotation Term="SAP__common.Heading" String="Ln"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Language Key"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DDLANGUAGE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZI_REASON_CODE_VALUEHELPType/Description">
+                <Annotation Term="SAP__common.Label" String="Short Description"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Short Text for Fixed Values"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VAL_TEXT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZMM_IFSC_CODE_VALUE_HELPType/BankName">
+                <Annotation Term="SAP__common.Label" String="Bank Name"/>
+                <Annotation Term="SAP__common.Heading" String="Name of Financial Institution"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Financial Institution"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BANKA"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

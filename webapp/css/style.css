@@ -1,0 +1,130 @@
+/* Enter your custom styles here *//* Enter your custom styles here */
+.sapUiSizeCompact .sapMPageWithHeader>section{
+  /* background-color: rgb(252, 252, 252) !important; */
+  /* background: linear-gradient(135deg, #bdd4ec, #204680) !important; */
+  background-image: url("../Assets/arriler3.jpg") !important;
+ 
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+}
+
+.mainContainer{
+    width: 60%;
+    margin: 0 auto;
+    background-color: white;
+    padding: 15px;
+
+}
+.sapMRb:focus, 
+.sapMRbB:focus, 
+.sapMRbSel:focus, 
+.sapMRbB.sapMRbSel:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.customButton{
+  margin: 10px;
+}
+.customButton .sapMBtnInner{
+    border-radius: 0 !important;
+    background-color: #0064D9;
+    border: 1px solid rgb(184, 183, 183) !important;
+    box-shadow: none !important;
+    color: rgb(255, 255, 255);
+    width: 6rem;
+  }
+  .boldLabel{
+    font-weight: bold !important;
+    text-align: start !important;
+  }
+  .customTable {
+    border: 1px solid #e0dfdf;
+    box-shadow: 0 2px 2px rgba(214, 214, 214, 0.2);
+    border-radius: 8px;
+    height: 65vh; /* Or whatever height you want */
+    overflow-y: auto;
+    display: block;
+  }
+  .myCustomSelectDialog .sapMDialogScrollCont {
+    width: 50vw;  
+    height: 30vh !important; 
+}
+/* Apply styles to buttons with the 'sortPopoverContent' class */
+.sortPopoverContent {
+  width: 100% !important; /* Ensure the button takes up the full width */
+  border: none !important; /* Remove any borders */
+  outline: none !important; /* Remove the outline */
+  box-shadow: none !important; /* Remove any box shadow */
+  background-color: #0072e5 !important; /* Set background color */
+  color: white !important; /* Set text color */
+  font-weight: bold !important; /* Make text bold */
+  padding: 10px 0 !important; /* Add vertical padding */
+  text-align: center !important; /* Center-align text */
+  border-radius: 4px !important; /* Optional: Add border radius for rounded corners */
+}
+
+/* Optional: Add hover effect */
+.sortPopoverContent:hover {
+  background-color: #005bb5 !important; /* Darker shade on hover */
+}
+
+@media screen and (max-width: 768px) {
+    .mainContainer {
+      width: 100%;
+    }
+  }
+
+  /* extra code */
+
+  /* Set gradient or background image for the page */
+.customPage {
+  background: linear-gradient(135deg, #bdd4ec, #204680);
+  /* OR use a background image */
+  /* background-image: url("Assets/AriicurBackground1.jpeg"); */
+  background-image: url("/webapp/Assets/AriicurBackground1.jpeg") !important;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Outer background box */
+.backgroundBox {
+  padding: 2rem;
+}
+
+/* Shadow and rounded container */
+.shadowBox {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  padding: 2rem;
+}
+
+.styledPanel {
+  border-top: 1px solid #ccc;
+  background-color: transparent;
+  box-shadow: none;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.horizontalLineBox {
+  width: 100%;
+  justify-content: center;
+}
+
+.horizontalLineTop {
+
+  border-top: 1px solid rgb(186, 186, 186);
+}
+.horizontalLineBottom {
+
+  border-bottom: 1px solid rgb(186, 186, 186);
+}
+
+.customSearchMargin {
+  margin: 70px 40px !important; /* or padding: 10px; */
+}

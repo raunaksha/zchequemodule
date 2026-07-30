@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zchequemodule
+type: application
+framework:
+  name: SAPUI5
+  version: 1.130.8
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ushell
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: zchequemodule
+        ui5Theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - authenticationType: reentranceTicket
+            path: /sap
+            url: https://my413819.s4hana.cloud.sap
+            destination: ZTK_100_SAML_ASSERTION
+          - path: /sap/opu/odata4/sap/zsb_cheque_details_sfa_v4/srvd/sap/zsd_cheque_details_sfa/0001/
+            url: https://my413819.s4hana.cloud.sap
+            destination: ZTK_080_SAML_ASSERTION
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata4/sap/zsb_cheque_details_sfa_v4/srvd/sap/zsd_cheque_details_sfa/0001
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+            resolveExternalServiceReferences: true
+        annotations: []

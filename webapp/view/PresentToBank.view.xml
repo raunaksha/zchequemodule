@@ -1,0 +1,131 @@
+<mvc:View controllerName="zchequemodule.controller.chequemodule" height="100%"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:svm="sap.ui.comp.smartvariants">
+  <f:DynamicPage headerExpanded="{/headerExpanded}" showFooter="true">
+
+    <f:header>
+      <f:DynamicPageHeader>
+        <f:content>
+       
+
+            <fb:FilterBar  id="filterbar"  persistencyKey="myPersKey" useToolbar="false" search=".onFilterPress" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+
+              <fb:filterGroupItems>
+
+                <!-- Company Code -->
+                <fb:FilterGroupItem name="Companycode" label="Company Code" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <ComboBox  id="companyCodeInput" name="Companycode"  items="{path: '/I_CompanyCodeStdVH',templateShareable: true}" value="{filters>/companyCode}" width="100%">
+                      <core:Item key="{CompanyCode}" text="{CompanyCode}-{CompanyCodeName}" />
+                    </ComboBox>
+                  </fb:control>
+                </fb:FilterGroupItem>
+
+                <!-- Customer No -->
+                <fb:FilterGroupItem name="Customerno" label="Customer No" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <Input width="100%" id="customerNoInput" showValueHelp="true" valueHelpRequest=".onCustomerNoValueHelp" value="{filters>/Customerno}"  liveChange=".onOpenValueHelpCustomerTyping"/>
+                  </fb:control>
+                </fb:FilterGroupItem>
+
+                <!-- IFSC Code -->
+                <fb:FilterGroupItem name="Ifsccode" label="IFSC Code" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <Input width="100%" id="ifscCodeInputId" showValueHelp="true" valueHelpRequest=".onIFSCCodeValueHelp" value="{filters>/Ifsccode}" liveChange=".onOpenValueHelpIFSCTyping" />
+                  </fb:control>
+                </fb:FilterGroupItem>
+                  <fb:FilterGroupItem name="chequeNumber" label="Cheque Number" groupName="Group1" visibleInFilterBar="true">
+                  <fb:control>
+                    <Input width="100%" id="chequeNumberInput" showValueHelp="true" valueHelpRequest=".onOpenChequeNoDialog" value="{filters>/chequeNumber}"  />
+                 
+                  </fb:control>
+                </fb:FilterGroupItem>
+
+                <fb:FilterGroupItem name="IssueDate" label="Cheque Received Date" groupName="Group1" visibleInFilterBar="true">
+                <fb:control>
+                <DateRangeSelection id="IdIssueDateBack" change=".issueDateChange"/>
+                </fb:control>
+              </fb:FilterGroupItem>
+
+              </fb:filterGroupItems>
+            </fb:FilterBar>
+               
+            <HBox justifyContent="End">
+            <Button text="Reset Filters" press=".onClearFilters" type="Transparent"  />
+
+            </HBox>      
+
+
+            <!-- Clear Button -->
+        </f:content>
+      </f:DynamicPageHeader>
+    </f:header>
+    <f:content>
+      <Table id="chequeTable" inset="false"  mode="MultiSelect">
+
+      <headerToolbar>
+        <OverflowToolbar>
+          <Title text="Bank To Present" level="H2"/>
+          <ToolbarSpacer/>
+          <Button tooltip="Sort" icon="sap-icon://sort" press="handleSortButtonPressed"/>
+
+          <!-- <ToggleButton icon="sap-icon://menu" tooltip="Enable Custom Context Menu" press="onToggleContextMenu" /> -->
+        </OverflowToolbar>
+      </headerToolbar>
+        <columns>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Company Code"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="IFSC CODE"/>
+          </Column>
+           <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Customer No"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="BANK Name"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Cheque No"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Cheque Received Date"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Reason Code"/>
+          </Column>
+          <Column minScreenWidth="Tablet" demandPopin="true">
+            <Text text="Amount"/>
+          </Column>
+     
+        </columns>
+
+      
+      </Table>
+
+
+    </f:content>
+
+    <f:footer>
+      <Toolbar design="Transparent" style="Clear"  height="60px">
+        <HBox justifyContent="SpaceBetween" alignItems="Center" alignContent="Stretch" width="60%" >
+          <Button text="Back" class="sapUiSmallMarginTop customButton" press="onNavBack" />
+
+          <HBox justifyContent="End" alignItems="Center">
+            <Label text="Bank Format" class="sapUiTinyMarginEnd"/>
+            <Input id="bankAccountInput" width="200px" showValueHelp="true" valueHelpRequest=".onOpenBankFormatDialog"  liveChange=".onOpenValueHelpBankTyping"/>
+            <Button text="Print" press="onPrintCheque" class="sapUiSmallMarginTop customButton" />
+          </HBox>
+
+
+        </HBox>
+      </Toolbar>
+
+
+    </f:footer>
+  </f:DynamicPage>
+</mvc:View>

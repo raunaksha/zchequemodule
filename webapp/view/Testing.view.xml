@@ -1,0 +1,150 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" controllerName="zchequemodule.controller.chequemodule"
+    xmlns:formatter="zchequemodule.model.formatter"
+    xmlns:core="sap.ui.core">
+    <Page title="Present To Bank">
+        <content>
+            <VBox class="">
+                <VBox class="mainContainer" width="100%">
+            
+                    <HBox justifyContent="Center" class="sapUiTinyMarginBottom">
+                        <FlexBox wrap="Wrap" justifyContent="Start" alignItems="Start">
+
+                            <VBox alignItems="Start" class="sapUiSmallMarginBottom sapUiSmallMarginEnd">
+                                <Label text="Company Code" labelFor="companyCodeInput" class="sapUiSmallMarginEnd" design="Bold"/>
+
+                                <ComboBox id="companyCodeID" placeholder="Company Code" width="100%" items="{/I_CompanyCodeStdVH}" value="{applyFilter>/filters/companyCode}">
+                                    <core:Item key="{CompanyCode}" text="{CompanyCode}-{CompanyCodeName}" />
+                                </ComboBox>
+                            </VBox>
+
+                            <VBox alignItems="Start" class="sapUiSmallMarginBottom sapUiSmallMarginEnd">
+                                <Label text="IFSC Code" labelFor="ifscCodeInput" class="sapUiSmallMarginEnd" design="Bold"/>
+                                <Input value="{applyFilter>/filters/ifscCode}" id="ifscCodeInput" width="200px" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" liveChange=".onFilterCheques"/>
+
+
+                            </VBox>
+                            <VBox alignItems="Center" class="sapUiSmallMarginTop sapUiSmallMarginEnd">
+                                <Button text="Apply Filter" press=".onApplyFilter">
+                                    <customData>
+                                        <core:CustomData key="tableId" value="chequeTable" />
+                                    </customData>
+                                </Button>
+                            </VBox>
+                            <VBox alignItems="Center" class="sapUiSmallMarginTop sapUiSmallMarginEnd">
+                                <Button text="Reset Filter" press=".onResetFilter">
+                                    <customData>
+                                        <core:CustomData key="tableId" value="chequeTable" />
+                                    </customData>
+                                </Button>
+                            </VBox>
+
+
+                        </FlexBox>
+
+
+                    </HBox>
+                    <Table id="IDchequeTable" inset="false" items="{ path: '/ZC_CHEQUE_DETAILS_SFA',parameters: { $count: true}}" class="sapUiSmallMarginBottom customTable customTableHeight" mode="MultiSelect" selectionChange=".onSelectionChange" growing="true" growingThreshold="12" growingTriggerText="Load More">
+                        <columns>
+                            <Column >
+                                <header>
+                                    <HBox alignItems="Center">
+                                        <Text text="Code" />
+                                        <Button icon="sap-icon://sort" type="Transparent" press="onColumnHeaderPress">
+                                            <customData>
+                                                <core:CustomData key="sortKey" value="Name" />
+                                            </customData>
+                                        </Button>
+                                    </HBox>
+                                </header>
+                            </Column>
+                            <Column>
+                                <header>
+                                    <HBox alignItems="Center">
+                                        <Text text="IFSC Code"/>
+                                        <Button icon="sap-icon://sort" type="Transparent" press="onColumnHeaderPress">
+                                            <customData>
+                                                <core:CustomData key="sortKey" value="Name" />
+                                            </customData>
+                                        </Button>
+                                    </HBox >
+                                </header>
+                            </Column>
+                            <Column>
+
+                                <header>
+                                    <HBox alignItems="Center">
+                                        <Text text="Bank Name"/>
+                                        <Button icon="sap-icon://sort" type="Transparent" press="onColumnHeaderPress">
+                                            <customData>
+                                                <core:CustomData key="sortKey" value="Name" />
+                                            </customData>
+                                        </Button>
+                                    </HBox >
+                                </header>
+                            </Column>
+                            <Column>
+                                <Text text="Cheque Number"/>
+
+                            </Column>
+                            <Column>
+                                <Text text="Date"/>
+                            </Column>
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+                            <Column>
+                                <Text text="Amount"/>
+                            </Column>
+                            <Column>
+                                <Text text="Penalty Amount"/>
+                            </Column>
+                            <Column>
+                                <Text text="Bounce Indicator"/>
+                            </Column>
+
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Companycode}"/>
+                                    <Text text="{Ifsccode}"/>
+                                    <Text text="{BankName}"/>
+                                    <Text text="{Chequeno}"/>
+                                    <!-- <Text text="{Issuedate}"/> -->
+                                    <Text text="{ path: 'Issuedate', formatter: 'formatter.formatDate' }" />
+
+                                    <Text text="{ReasonCode}"/>
+                                    <Text text="{Amount}"/>
+                                    <Text text="{PenaltyAmount}"/>
+                                    <Text text="{BounceIndicator}"/>
+
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+
+
+                    <HBox justifyContent="SpaceAround" alignItems="Center" alignContent="Stretch" width="60%">
+
+
+                        <Button text="Back" class="sapUiSmallMarginTop customButton" press="onNavBack" />
+                        <HBox justifyContent="Center" alignItems="Center">
+                            <Label text="Bank Format" class="sapUiTinyMarginEnd"/>
+                            <!-- <Input value="HDFC" width="auto"/> -->
+                            <Input id="bankFormatInput" width="200px" showValueHelp="true" valueHelpRequest=".onOpenBankDialog" liveChange=".onFilterCheques"/>
+
+                        </HBox>
+
+                        <Button text="Print" press="onPrintCheque" class="sapUiSmallMarginTop customButton" />
+
+
+
+                    </HBox>
+
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

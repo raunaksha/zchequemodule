@@ -1,0 +1,191 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "zchequemodule",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.17.3",
+      "toolsId": "2d73da5c-e636-4157-951c-12c448a79fd1"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsb_cheque_details_sfa_v4/srvd/sap/zsd_cheque_details_sfa/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZCHEQUEMODULE-Display": {
+          "semanticObject": "ZCHEQUEMODULE",
+          "action": "Display",
+          "title": "{{ZCHEQUEMODULE-Display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "config": {
+      "fullWidth": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.130.8",
+      "libs": {
+        "sap.ui.mdc": {},
+        "sap.ui.core": {},
+        "sap.ui.export": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zchequemodule.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "groupId": "$auto",
+          "updateGroupId": "$auto"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zchequemodule.view",
+        "async": true,
+        "viewPath": "zchequemodule.view"
+      },
+      "routes": [
+        {
+          "name": "Routechequemodule",
+          "pattern": "",
+          "target": [
+            "Targetchequemodule"
+          ]
+        },
+        {
+          "pattern": "NewCheque",
+          "name": "NewCheque",
+          "target": "NewCheque"
+        },
+        {
+          "pattern": "PresentToBank",
+          "name": "PresentToBank",
+          "target": "PresentToBank"
+        },
+        {
+          "pattern": "BounceCheque",
+          "name": "BounceCheque",
+          "target": "BounceCheque"
+        },
+        {
+          "pattern": "ChequeDataChange",
+          "name": "ChequeDataChange",
+          "target": "ChequeDataChange"
+        },
+        {
+          "pattern": "ChequeReport",
+          "name": "ChequeReport",
+          "target": "ChequeReport"
+        },
+        {
+          "pattern": "ValueHelpTest",
+          "name": "ValueHelpTest",
+          "target": "ValueHelpTest"
+        }
+      ],
+      "targets": {
+        "Targetchequemodule": {
+          "id": "chequemodule",
+          "name": "chequemodule"
+        },
+        "NewCheque": {
+          "id": "NewCheque",
+          "name": "NewCheque"
+        },
+        "PresentToBank": {
+          "id": "PresentToBank",
+          "name": "PresentToBank"
+        },
+        "BounceCheque": {
+          "id": "BounceCheque",
+          "name": "BounceCheque"
+        },
+        "ChequeDataChange": {
+          "id": "ChequeDataChange",
+          "name": "ChequeDataChange"
+        },
+        "ChequeReport": {
+          "id": "ChequeReport",
+          "name": "ChequeReport"
+        },
+        "ValueHelpTest": {
+          "id": "ValueHelpTest",
+          "name": "ValueHelpTest"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zchequemodule.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
