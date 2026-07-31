@@ -99,6 +99,7 @@
                   tooltip="Remove all retained cheque selections"
                   enabled="{= ${chequeSelection>/count} &gt; 0 }"
                   press=".onClearChequeSelection"/>
+          <Button tooltip="Export to Excel" icon="sap-icon://excel-attachment" press=".onExportPresentToBankTable"/>
           <Button tooltip="Sort" icon="sap-icon://sort" press="handleSortButtonPressed"/>
 
           <!-- <ToggleButton icon="sap-icon://menu" tooltip="Enable Custom Context Menu" press="onToggleContextMenu" /> -->

@@ -2123,6 +2123,53 @@ sap.ui.define([
 
       this._oSortDialog.open();
     },
+    /**
+     * Present To Bank: exports the cheque table to Excel.
+     * Exports the retained selection when there is one, otherwise all rows
+     * currently bound to the table (i.e. respecting the active filters).
+     */
+    onExportPresentToBankTable: function () {
+      var oTable = this.byId("chequeTable");
+      var oBinding = oTable && oTable.getBinding("items");
+
+      if (!oBinding) {
+        sap.m.MessageToast.show("No data available to export");
+        return;
+      }
+
+      var aCols = [
+        { label: "Company Code", property: "Companycode", type: EdmType.String },
+        { label: "IFSC Code", property: "Ifsccode", type: EdmType.String },
+        { label: "Customer No", property: "Customerno", type: EdmType.String },
+        { label: "Bank Name", property: "BankName", type: EdmType.String },
+        { label: "Cheque No", property: "Chequeno", type: EdmType.String },
+        { label: "Cheque Received Date", property: "Issuedate", type: EdmType.String },
+        { label: "Reason Code", property: "ReasonCode", type: EdmType.String },
+        { label: "Amount", property: "Amount", type: EdmType.Number, scale: 2 }
+      ];
+
+      // Prefer the sticky selection basket so the export matches what the user
+      // is about to present to the bank.
+      var aSelected = this._getSelectedCheques();
+      var oDataSource = aSelected.length ? aSelected : oBinding;
+
+      var oSheet = new Spreadsheet({
+        workbook: { columns: aCols },
+        dataSource: oDataSource,
+        fileName: "PresentToBank.xlsx",
+        worker: false
+      });
+
+      oSheet.build()
+        .catch(function (oError) {
+          console.error("Excel export failed", oError);
+          sap.m.MessageToast.show("Excel export failed");
+        })
+        .finally(function () {
+          oSheet.destroy();
+        });
+    },
+
     onExportToExcel: function () {
       var oTable = this.byId("chequeReportTable");
       var oBinding = oTable.getBinding("items");
