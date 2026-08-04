@@ -1986,13 +1986,20 @@ sap.ui.define([
         key: "chequeno",
         descriptionKey: "chequeno",
         ok: function (oEvent) {
-          const oSelected = oEvent.getParameter("tokens")[0];
-          if (oSelected) {
-            oSource.setValue(oSelected.getKey());
-          }
-          const selectedObj = oEvent.getParameter("tokens")[0].data("row");
-          if (selectedObj) {
-            that.byId("IDifscCode").setValue(selectedObj.ifsccode);
+          try {
+            const oSelected = oEvent.getParameter("tokens")[0];
+            if (oSelected) {
+              oSource.setValue(oSelected.getKey());
+              const selectedObj = oSelected.data("row");
+              const oIfscField = oConfig.fieldId && oConfig.fieldId.ifscCode
+                ? that.byId(oConfig.fieldId.ifscCode)
+                : null;
+              if (selectedObj && oIfscField) {
+                oIfscField.setValue(selectedObj.ifsccode);
+              }
+            }
+          } catch (e) {
+            console.error("Error applying selected cheque number:", e);
           }
           oValueHelpDialog.close();
           oValueHelpDialog.destroy();
