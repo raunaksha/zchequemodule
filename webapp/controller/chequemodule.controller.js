@@ -46,6 +46,16 @@ sap.ui.define([
         max: this.MAX_CHEQUE_SELECTION
       }), "chequeSelection");
 
+      // Present To Bank: cheque number is a MultiInput, allow manually typed
+      // cheque numbers to become tokens as well (value help is the main path).
+      const oChequeNumberFilter = this.byId("chequeNumberInput");
+      if (oChequeNumberFilter && oChequeNumberFilter.addValidator) {
+        oChequeNumberFilter.addValidator(function (oArgs) {
+          const sText = (oArgs.text || "").trim();
+          return sText ? new sap.m.Token({ key: sText, text: sText }) : null;
+        });
+      }
+
     },
 
     // Maximum number of cheques that can be presented in one transaction
@@ -1027,6 +1037,34 @@ sap.ui.define([
       }
     },
 
+    /**
+     * Returns the cheque numbers entered in a filter control.
+     * Works for both sap.m.MultiInput (tokens) and a plain sap.m.Input (value),
+     * so the same helper can be reused by the single-select screens.
+     */
+    _getChequeNumbers: function (sControlId) {
+      const oControl = this.byId(sControlId);
+      if (!oControl) {
+        return [];
+      }
+      if (oControl.getTokens) {
+        return oControl.getTokens()
+          .map(function (oToken) { return oToken.getKey() || oToken.getText(); })
+          .filter(Boolean);
+      }
+      const sValue = oControl.getValue();
+      return sValue ? [sValue] : [];
+    },
+
+    /**
+     * Keeps the MultiInput value state clean when the user removes tokens.
+     */
+    onChequeTokenUpdate: function (oEvent) {
+      const oControl = oEvent.getSource();
+      oControl.setValueState("None");
+      oControl.setValueStateText("");
+    },
+
     onFilterPress: function (oEvent) {
       debugger;
       const oFilterBar = this.byId("filterbar");
@@ -1056,12 +1094,17 @@ sap.ui.define([
           aFilters.push(new sap.ui.model.Filter("Ifsccode", sap.ui.model.FilterOperator.EQ, sIfscCode));
         }
       }
-      const oChequeNumber = this.byId("chequeNumberInput");
-      if (oChequeNumber) {
-        const sChequeNumber = oChequeNumber.getValue();
-        if (sChequeNumber) {
-          aFilters.push(new sap.ui.model.Filter("Chequeno", sap.ui.model.FilterOperator.EQ, sChequeNumber));
-        }
+      // Cheque Number - MultiInput, one or many values (OR combined)
+      const aChequeNumbers = this._getChequeNumbers("chequeNumberInput");
+      if (aChequeNumbers.length === 1) {
+        aFilters.push(new sap.ui.model.Filter("Chequeno", sap.ui.model.FilterOperator.EQ, aChequeNumbers[0]));
+      } else if (aChequeNumbers.length > 1) {
+        aFilters.push(new sap.ui.model.Filter({
+          filters: aChequeNumbers.map(function (sChequeNo) {
+            return new sap.ui.model.Filter("Chequeno", sap.ui.model.FilterOperator.EQ, sChequeNo);
+          }),
+          and: false
+        }));
       }
 
       const IssueDate = this.byId("IdIssueDateBack");
@@ -1119,7 +1162,13 @@ sap.ui.define([
       this.byId("companyCodeInput")?.setSelectedKey("");
       this.byId("customerNoInput")?.setValue("");
       this.byId("ifscCodeInputId")?.setValue("");
-      this.byId("chequeNumberInput")?.setValue("");
+      const oChequeNumberFilter = this.byId("chequeNumberInput");
+      if (oChequeNumberFilter) {
+        if (oChequeNumberFilter.removeAllTokens) {
+          oChequeNumberFilter.removeAllTokens();
+        }
+        oChequeNumberFilter.setValue("");
+      }
       this.byId("IdIssueDateBack")?.setValue("");
 
       ["amountFromInput", "amountToInput"].forEach(function (sId) {
@@ -1978,24 +2027,52 @@ sap.ui.define([
       const aFilteredItems = aPartners.filter(item => item.companycode === companyCode && item.customerno === customerNo);
 
       const oJsonModel = new sap.ui.model.json.JSONModel({ results: aFilteredItems });
+      // Present To Bank works on a MultiInput, so several cheques can be picked at once
+      const bMultiSelect = !!oSource.getTokens;
       const oValueHelpDialog = new sap.ui.comp.valuehelpdialog.ValueHelpDialog({
         title: "Select Cheque Number",
-        supportMultiselect: false,
+        supportMultiselect: bMultiSelect,
         supportRanges: false,
         basicSearchText: "",
         key: "chequeno",
         descriptionKey: "chequeno",
         ok: function (oEvent) {
           try {
-            const oSelected = oEvent.getParameter("tokens")[0];
-            if (oSelected) {
-              oSource.setValue(oSelected.getKey());
-              const selectedObj = oSelected.data("row");
-              const oIfscField = oConfig.fieldId && oConfig.fieldId.ifscCode
-                ? that.byId(oConfig.fieldId.ifscCode)
-                : null;
-              if (selectedObj && oIfscField) {
-                oIfscField.setValue(selectedObj.ifsccode);
+            const aSelected = oEvent.getParameter("tokens") || [];
+            const oIfscField = oConfig.fieldId && oConfig.fieldId.ifscCode
+              ? that.byId(oConfig.fieldId.ifscCode)
+              : null;
+
+            if (bMultiSelect) {
+              oSource.removeAllTokens();
+              aSelected.forEach(function (oToken) {
+                oSource.addToken(new sap.m.Token({
+                  key: oToken.getKey(),
+                  text: oToken.getKey()
+                }));
+              });
+              oSource.setValue("");
+              // Only derive the IFSC code when the picked cheques agree on one
+              if (oIfscField) {
+                const aIfsc = aSelected
+                  .map(function (oToken) {
+                    const oRow = oToken.data("row");
+                    return oRow && oRow.ifsccode;
+                  })
+                  .filter(Boolean);
+                const bSameIfsc = aIfsc.length > 0 && aIfsc.every(function (s) { return s === aIfsc[0]; });
+                if (bSameIfsc) {
+                  oIfscField.setValue(aIfsc[0]);
+                }
+              }
+            } else {
+              const oSelected = aSelected[0];
+              if (oSelected) {
+                oSource.setValue(oSelected.getKey());
+                const selectedObj = oSelected.data("row");
+                if (selectedObj && oIfscField) {
+                  oIfscField.setValue(selectedObj.ifsccode);
+                }
               }
             }
           } catch (e) {
@@ -2009,6 +2086,13 @@ sap.ui.define([
           oValueHelpDialog.destroy();
         }
       });
+
+      // Pre-fill the dialog with what is already selected in the MultiInput
+      if (bMultiSelect) {
+        oValueHelpDialog.setTokens(oSource.getTokens().map(function (oToken) {
+          return new sap.m.Token({ key: oToken.getKey(), text: oToken.getText() });
+        }));
+      }
 
       const oColModel = new sap.ui.model.json.JSONModel({
         cols: [

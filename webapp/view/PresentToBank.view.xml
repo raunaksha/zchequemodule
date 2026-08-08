@@ -40,8 +40,11 @@
                 </fb:FilterGroupItem>
                   <fb:FilterGroupItem name="chequeNumber" label="Cheque Number" groupName="Group1" visibleInFilterBar="true">
                   <fb:control>
-                    <Input width="100%" id="chequeNumberInput" showValueHelp="true" valueHelpRequest=".onOpenChequeNoDialog" value="{filters>/chequeNumber}"  />
-                 
+                    <MultiInput width="100%" id="chequeNumberInput" showValueHelp="true"
+                                valueHelpRequest=".onOpenChequeNoDialog"
+                                tokenUpdate=".onChequeTokenUpdate"
+                                placeholder="Select one or more cheque numbers" />
+
                   </fb:control>
                 </fb:FilterGroupItem>
 
